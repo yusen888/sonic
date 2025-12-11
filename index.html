@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>Sonic1 Daily Lottery · Hero Edition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,system-ui;
+  background:#020617;
+  color:#0f172a;
+}
+a{text-decoration:none;}
+
+.page{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#1d4ed8 0,#020617 55%);
+}
+.inner{
+  max-width:960px;
+  margin:0 auto;
+  padding:20px 16px 40px;
+}
+
+/* ===== LOTTERY HERO ===== */
+.lottery-hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.lottery-card{
+  width:100%;
+  max-width:640px;
+  background:#fff;
+  border-radius:28px;
+  padding:28px 24px;
+  box-shadow:0 24px 60px rgba(15,23,42,0.55);
+  position:relative;
+  border:1px solid #e5e7eb;
+}
+
+.hero-badge{
+  position:absolute;
+  top:-26px;
+  left:22px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:#0f172a;
+  color:#e5e7eb;
+  font-size:12px;
+  display:flex;
+  gap:6px;
+}
+.logo-dot{
+  width:9px;
+  height:9px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#2563eb,#22d3ee);
+}
+
+.lottery-header{text-align:center;margin-bottom:18px;}
+.lottery-title{font-size:30px;font-weight:800;color:#111827;margin-bottom:6px;}
+.lottery-sub{font-size:14px;color:#4b5563;}
+.lottery-time{font-size:13px;color:#9ca3af;margin-top:8px;}
+
+/* ===== NUMBER STYLE ===== */
+/* 白底 + Base 蓝边框 + 黑色数字（你的选择 B） */
+.number-row{
+  margin:26px auto 14px;
+  display:flex;
+  justify-content:center;
+  gap:18px;
+}
+.digit-box{
+  width:72px;
+  height:90px;
+  background:#ffffff;
+  border:3px solid #2563eb;
+  color:#111827;
+  font-size:36px;
+  font-weight:800;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.lottery-status{
+  text-align:center;
+  font-size:14px;
+  color:#4b5563;
+  margin-bottom:20px;
+}
+
+/* ===== BUTTONS ===== */
+.btn{
+  padding:12px 20px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:700;
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+}
+.btn-blue{
+  background:linear-gradient(135deg,#2563eb,#22d3ee);
+  color:#ffffff;
+}
+.btn-ghost{
+  background:#f3f4f6;
+  color:#111827;
+}
+
+.button-row{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+/* ===== RULES ===== */
+.rules-title{
+  font-size:14px;
+  font-weight:700;
+  color:#111827;
+  margin-bottom:6px;
+}
+.rules-list{
+  list-style:none;
+  font-size:13px;
+  color:#4b5563;
+  line-height:1.6;
+}
+
+/* ===== HISTORY SCROLL 修复背景统一 ===== */
+.history-scroll{
+  overflow-x:auto;
+  white-space:nowrap;
+  background:#ffffff;            /* 统一纯白 */
+  padding:10px 4px 12px;
+  border-radius:14px;
+  border:1px solid #e5e7eb;
+}
+.history-item{
+  display:inline-block;
+  width:120px;
+  background:#ffffff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:8px 10px;
+  margin-right:10px;
+}
+.history-date{font-size:12px;color:#9ca3af;}
+.history-num{font-size:16px;font-weight:700;color:#111827;}
+
+/* ===== SECTIONS ===== */
+.section-wrap{background:#f9fafb;}
+.section-inner{
+  max-width:960px;
+  margin:0 auto;
+  padding:0 16px 40px;
+}
+
+.section-card{
+  background:#ffffff;
+  border-radius:24px;
+  padding:22px;
+  margin-top:26px;
+  border:1px solid #e5e7eb;
+  box-shadow:0 12px 30px rgba(15,23,42,0.08);
+}
+.section-card h2{
+  font-size:20px;
+  font-weight:700;
+  color:#111827;
+  margin-bottom:8px;
+}
+.section-card p, .section-card ul{
+  font-size:14px;
+  color:#4b5563;
+  margin-bottom:8px;
+}
+.section-card ul{padding-left:20px;}
+
+.btn-link{
+  padding:12px 18px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:700;
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+}
+.btn-link-primary{background:#2563eb;color:#fff;}
+.btn-link-outline{border:1px solid #d1d5db;background:#ffffff;color:#111827;}
+
+.social-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.social-pill{
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid #e5e7eb;
+  color:#111827;
+  background:#ffffff;
+}
+
+.footer{
+  text-align:center;
+  font-size:12px;
+  color:#9ca3af;
+  padding:20px 0;
+}
+</style>
+</head>
+
+
+
+
+<body>
+
+<div class="page">
+<div class="inner">
+
+<!-- HERO LOTTERY -->
+<section class="lottery-hero">
+<div class="lottery-card">
+
+<div class="hero-badge">
+  <span class="logo-dot"></span>
+  Sonic1 Daily Lottery · Built on Base
+</div>
+
+<div class="lottery-header">
+  <div class="lottery-title">Sonic1 每日彩彩票</div>
+  <div class="lottery-sub">每天 21:30 自动开奖</div>
+  <div class="lottery-time" id="localTime"></div>
+</div>
+
+<div class="number-row" id="numberRow"></div>
+<div class="lottery-status" id="lotteryStatus"></div>
+
+<!-- ⭐ 删除了 Mint 按钮，只保留“查看规则”按钮 -->
+<div class="button-row">
+  <a class="btn btn-ghost" href=" ">📜 查看规则</a >
+</div>
+
+<div id="rules">
+  <div class="rules-title">玩法规则</div>
+  <ul class="rules-list">
+    <li>每日开奖时间：21:30</li>
+    <li>号码范围：0000–8888</li>
+    <li>可公开验证伪随机算法</li>
+    <li>未来升级 VRF / 链上随机</li>
+  </ul>
+
+  <div class="history-scroll" id="historyScroll"></div>
+</div>
+
+</div>
+</section>
+
+</div>
+</div>
+
+
+
+
+<!-- ===== WHITE SECTIONS ===== -->
+<div class="section-wrap">
+<div class="section-inner">
+
+<section id="nft" class="section-card">
+  <h2>Genesis NFT 铸造 & 90 天保本</h2>
+  <p>1 月 5 日前 Mint = 可享“90 天原价回收”。</p >
+  <p>若市场价低于铸造价，我个人 100% 原价回收。</p >
+
+  <!-- ⭐ 唯一的 NFT 铸造按钮（确保跳转正常） -->
+  <a class="btn-link-primary btn-link" href="javascript:void(0)" onclick="openOpenSea()">
+    ⚡ 前往 OpenSea 铸造
+  </a >
+</section>
+
+
+<section id="token" class="section-card">
+  <h2>$SONIC1 平台通证</h2>
+  <p>Zora 公平发射 · 50% 锁仓 5 年</p >
+  <p style="font-family:monospace;background:#f3f4f6;padding:6px;border-radius:8px;">
+    0x0ad828c8a5984409acc6b52deaa2445e0b5cceaf
+  </p >
+  <a class="btn-link btn-link-outline" href="https://zora.co/@sonic1" target="_blank">🔗 查看 Zora</a >
+</section>
+
+
+<section id="platform" class="section-card">
+  <h2>Sonic1：AI 一键生成 Dapp</h2>
+  <ul>
+    <li>一句话 → 生成链上 Dapp</li>
+    <li>自动收益分配</li>
+    <li>Genesis NFT = 永久权限入口</li>
+  </ul>
+
+  <a class="btn-link btn-link-primary" href="https://bit.ly/4rFphAD" target="_blank">🛠 创作者申请</a >
+  <a class="btn-link btn-link-outline" href="https://bit.ly/449z9sn" target="_blank">📘 白皮书</a >
+</section>
+
+
+<section id="community" class="section-card">
+  <h2>加入 Sonic1 社区</h2>
+  <div class="social-row">
+    <a class="social-pill" href="https://t.me/HUBA886" target="_blank">📨 Telegram</a >
+    <a class="social-pill" href="https://m.debox.pro/group?id=kwctomo0&code=x3zbr0uk" target="_blank">🧩 Debox</a >
+    <a class="social-pill" href="https://zora.co/@sonic1" target="_blank">🧊 Zora</a >
+  </div>
+</section>
+
+</div>
+
+<div class="footer">Sonic1 · AI Native Dapp Platform · Built on Base</div>
+</div>
+
+
+
+
+<script>
+function pad(n,w){return n.toString().padStart(w,"0");}
+function formatDate(d){return`${d.getFullYear()}-${pad(d.getMonth()+1,2)}-${pad(d.getDate(),2)}`;}
+function seedFrom(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h>>>0;}
+function xor32(x){x^=x<<13;x>>>=0;x^=x<<17;x>>>=0;x^=x<<5;x>>>=0;return x>>>0;}
+function dailyNum(ds){return pad(xor32(seedFrom("sonic1-"+ds)) % 8889, 4);}
+
+function drawTime(){
+  let now=new Date();
+  return now.getHours()>21 || (now.getHours()==21 && now.getMinutes()>=30);
+}
+
+function updateTime(){
+  document.getElementById("localTime").textContent="本地时间 "+new Date().toLocaleString();
+}
+
+function renderLottery(){
+  let row=document.getElementById("numberRow");
+  let st=document.getElementById("lotteryStatus");
+  row.innerHTML="";
+
+  let ds=formatDate(new Date());
+  let num=dailyNum(ds);
+
+  if(!drawTime()){
+    for(let i=0;i<4;i++){
+      let box=document.createElement("div");
+      box.className="digit-box";
+      box.textContent="•";
+      row.appendChild(box);
+    }
+    st.textContent="今日未开奖（21:30 自动公开号码）";
+  }else{
+    for(const c of num){
+      let box=document.createElement("div");
+      box.className="digit-box";
+      box.textContent=c;
+      row.appendChild(box);
+    }
+    st.textContent="号码已生成（可公开验证）";
+  }
+}
+
+function renderHistory(){
+  let wrap=document.getElementById("historyScroll");
+  wrap.innerHTML="";
+  let now=new Date();
+  for(let i=0;i<7;i++){
+    let d=new Date(now); d.setDate(now.getDate()-i);
+    let ds=formatDate(d);
+    let it=document.createElement("div");
+    it.className="history-item";
+    it.innerHTML=`<div class="history-date">${ds}</div><div class="history-num">${dailyNum(ds)}</div>`;
+    wrap.appendChild(it);
+  }
+}
+
+function openOpenSea(){
+  const url="https://opensea.io/collection/sonic1-104141228";
+  const fallback="https://opensea.io/assets?search[query]=sonic1";
+  let w=window.open(url,"_blank");
+  if(!w) window.location.href=fallback;
+}
+
+updateTime();renderLottery();renderHistory();
+setInterval(()=>{updateTime();renderLottery();},30000);
+</script>
+
+
+
+</body>
+</html>
